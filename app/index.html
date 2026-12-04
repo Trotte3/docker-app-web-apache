@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha aplicação em um container Apache</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <span class="badge">🐳 Docker + Apache</span>
+    <h1>Olá, mundo do Docker!</h1>
+    <p>Esta página está sendo servida por um container <strong>httpd</strong> criado com o Docker Compose.</p>
+  </header>
+
+  <main>
+    <section class="cards">
+      <article class="card">
+        <h2>1. docker-compose.yml</h2>
+        <p>Define o serviço <code>web</code> com a imagem oficial <code>httpd:2.4</code> e publica a porta 8080.</p>
+      </article>
+      <article class="card">
+        <h2>2. Volume</h2>
+        <p>A pasta <code>./app</code> é montada em <code>/usr/local/apache2/htdocs</code>: editou o HTML, é só recarregar a página.</p>
+      </article>
+      <article class="card">
+        <h2>3. Um comando</h2>
+        <p><code>docker compose up -d</code> e a aplicação está no ar em qualquer máquina com Docker.</p>
+      </article>
+    </section>
+
+    <section class="contador">
+      <h2>Teste a interatividade</h2>
+      <p>Cliques: <span id="cliques">0</span></p>
+      <button id="botao">Clique aqui</button>
+      <button id="tema">Alternar tema</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>Projeto da Formação Docker Fundamentals · DIO · <span id="data"></span></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
